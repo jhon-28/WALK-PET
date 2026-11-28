@@ -1,8 +1,6 @@
 # WALK-PET
 Plataforma web y móvil que conecta a dueños de mascotas con paseadores profesionales verificados, ofreciendo paseos seguros, seguimiento GPS en tiempo real y gestión de reservas.
-# 🐾 HUELLAS DORADAS
 
-Plataforma web y móvil que conecta a dueños de mascotas con paseadores profesionales verificados, ofreciendo paseos seguros y seguimiento GPS en tiempo real.
 
 ## 🚀 Características principales
 
