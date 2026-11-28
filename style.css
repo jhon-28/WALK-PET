@@ -1,0 +1,28 @@
+body{
+    background-color: #bad7e9;
+}
+.barra {
+    background-color: #b3c9d7;
+    height: 80px;
+    width: 1480px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-radius: 10px;
+   
+    
+img {
+    width: 90px;
+    height: 70px;
+    border-radius: 20px;
+    flex: none;
+}
+.button {
+    background-color: #0a6fe9;
+    border-radius: 5px;
+    padding: 10px 20px;
+    color: #000000;
+    align-items: center;
+}
+}
