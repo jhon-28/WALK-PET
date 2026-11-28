@@ -1,5 +1,5 @@
 <img width="252" height="175" alt="image" src="https://github.com/user-attachments/assets/1d0d331c-ed42-49ec-82f5-cc674d872a57" />
-## Walk-Pet
+- **Walk-Pet**
 
 Walk-Pet es una plataforma que conecta a dueños de mascotas con paseadores verificados, para que cada paseo sea seguro, transparente y fácil de seguir. La idea es simple: que quien deja a su mascota en manos de otra persona pueda quedarse tranquilo.
 
@@ -14,8 +14,6 @@ Walk-Pet es una plataforma que conecta a dueños de mascotas con paseadores veri
 - [Alcance y delimitación](#-alcance-y-delimitación)
 - [Tecnologías](#-tecnologías)
 - [Estado del proyecto](#-estado-del-proyecto)
-- [Instalación local](#-instalación-local)
-- [Base de datos y prototipos](#-base-de-datos-y-prototipos)
 - [Equipo](#-equipo)
 
 ---
