@@ -70,6 +70,12 @@ body{
     white-space: nowrap;
     transition: background-color 0.25s, color 0.25s;
 }
+.caja-enlace-contacto{
+margin-right: 50px;
+}
+.caja-enlace-servicios{
+margin-right: 50px;
+}
 
 .caja-enlace-inicio:hover,
 .caja-enlace-perfil:hover,
