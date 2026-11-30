@@ -1,15 +1,17 @@
 body{
     background-color: #bad7e9;
+    text-align: center;
 }
 .barra {
     background-color: #b3c9d7;
-    height: 80px;
-    width: 1480px;
+    height: 70px;
+    width: 98%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
     border-radius: 10px;
+ 
    
     
 img {
@@ -25,4 +27,52 @@ img {
     color: #000000;
     align-items: center;
 }
+}
+.caja-enlace-inicio {
+    display:block;
+    width: 280px;
+    padding: 20px;
+    background-color: #b3c9d7;
+    color:white;
+    text-decoration:none;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+    text-align: center;
+}
+.caja-enlace-perfil {
+    display:block;
+    width: 280px;
+    padding: 20px;
+    background-color: #b3c9d7;
+    color:white;
+    text-decoration:none;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+    text-align: center;
+}
+.caja-enlace-servicios {
+    display:block;
+    width: 280px;
+    padding: 20px;
+    background-color: #b3c9d7;
+    color:white;
+    text-decoration:none;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+    text-align: center;
+}
+.caja-enlace-contacto {
+    display:block;
+    width: 280px;
+    padding: 20px;
+    background-color: #b3c9d7;
+    color:white;
+    text-decoration:none;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+    text-align: center;
 }
