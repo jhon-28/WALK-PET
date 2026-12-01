@@ -5,7 +5,7 @@ body{
 .barra {
     background-color: #ffffff;
     height: 80px;
-    width: 96%;
+    width: 20000px;
     max-width: 1400px;
     margin: 16px auto;
     display: flex;
@@ -58,7 +58,12 @@ body{
 .caja-enlace-inicio,
 .caja-enlace-perfil,
 .caja-enlace-servicios,
-.caja-enlace-contacto {
+.caja-enlace-contacto,
+.caja-enlace-roles,
+.caja-enlace-seguridad,
+.caja-enlace-como,
+.caja-enlace-problema
+ {
     display: inline-block;
     padding: 10px 18px;
     background-color: transparent;
@@ -70,17 +75,26 @@ body{
     white-space: nowrap;
     transition: background-color 0.25s, color 0.25s;
 }
-.caja-enlace-contacto{
-margin-right: 50px;
+.caja-enlace-contacto
+.caja-enlace-como
+.caja-enlace-problema 
+.caja-enlace-roles
+.caja-enlace-seguridad
+.caja-enlace-servicios
+.caja-enlace-inicio
+.caja-enlace-perfil {
+margin-right: 30px;
 }
-.caja-enlace-servicios{
-margin-right: 50px;
-}
+
 
 .caja-enlace-inicio:hover,
 .caja-enlace-perfil:hover,
 .caja-enlace-servicios:hover,
-.caja-enlace-contacto:hover {
+.caja-enlace-contacto:hover,
+.caja-enlace-roles:hover,
+.caja-enlace-seguridad:hover,
+.caja-enlace-como:hover,
+.caja-enlace-problema:hover {
     background-color: #e0f2fe;
     color: #0284c7;
 }
@@ -117,3 +131,146 @@ margin-right: 50px;
     color: #0f172a;
 }
 
+/* WALK-PET - ESTILOS ADICIONALES (versión sencilla)
+   Pega esto al final de tu style.css */
+
+body {
+    font-family: Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.6;
+}
+
+section {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 40px 24px;
+    background-color: #ffffff;
+    border-radius: 14px;
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+.intro {
+    color: #475569;
+    margin-bottom: 28px;
+}
+
+/* Inicio */
+#inicio {
+    padding: 70px 24px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #0a6fe9;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 999px;
+    transition: background-color 0.25s;
+}
+.btn:hover {
+    background-color: #0858bc;
+}
+
+/* Problema */
+.comparacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: left;
+}
+.columna {
+    flex: 1 1 300px;
+    padding: 20px;
+    border-radius: 12px;
+}
+.columna ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.columna li {
+    margin-bottom: 14px;
+}
+.columna li b {
+    display: block;
+}
+.columna.antes {
+    background-color: #fef2f2;
+}
+.columna.ahora {
+    background-color: #ecfdf5;
+}
+
+/* Cómo funciona */
+.pasos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    counter-reset: paso;
+}
+.pasos li {
+    flex: 1 1 170px;
+    counter-increment: paso;
+    background-color: #f0f9ff;
+    padding: 20px 16px;
+    border-radius: 12px;
+}
+.pasos li::before {
+    content: counter(paso);
+    display: block;
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: #0a6fe9;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 36px;
+}
+.pasos li p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Roles */
+.paneles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: left;
+}
+.panel {
+    flex: 1 1 300px;
+    padding: 20px;
+    background-color: #f0f9ff;
+    border-radius: 12px;
+}
+.panel ul {
+    padding-left: 20px;
+}
+
+/* Seguridad */
+.datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    text-align: left;
+}
+.datos > div {
+    flex: 1 1 220px;
+    padding: 18px;
+    background-color: #f0f9ff;
+    border-left: 4px solid #0a6fe9;
+    border-radius: 8px;
+}
+.datos p {
+    margin: 0;
+}
