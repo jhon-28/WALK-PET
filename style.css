@@ -1,22 +1,27 @@
 body{
-    background-color: #bad7e9;
+    background-color: #dbeafe;
+    text-align: center;
 }
 .barra {
-    background-color: #b3c9d7;
+    background-color: #ffffff;
     height: 80px;
-    width: 1480px;
+    width: 96%;
+    max-width: 1400px;
+    margin: 16px auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
-    border-radius: 10px;
-   
-    
-img {
-    width: 90px;
-    height: 70px;
-    border-radius: 20px;
-    flex: none;
+    gap: 16px;
+    padding: 0 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+}
+.logo {
+    width: 100px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 12px;
+    flex-shrink: 0;
 }
 .button {
     background-color: #0a6fe9;
@@ -25,4 +30,90 @@ img {
     color: #000000;
     align-items: center;
 }
+
+.caja-enlace-inicio {
+    display:block;
+    width: 280px;
+    padding: 20px;
+    background-color: #b3c9d7;
+    color:white;
+    text-decoration:none;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+    text-align: center;
 }
+.caja-enlace-perfil {
+    display:block;
+    width: 280px;
+    padding: 20px;
+    background-color: #b3c9d7;
+    color:white;
+    text-decoration:none;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+    text-align: center;
+}
+.caja-enlace-inicio,
+.caja-enlace-perfil,
+.caja-enlace-servicios,
+.caja-enlace-contacto {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: transparent;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.25s, color 0.25s;
+}
+.caja-enlace-contacto{
+margin-right: 50px;
+}
+.caja-enlace-servicios{
+margin-right: 50px;
+}
+
+.caja-enlace-inicio:hover,
+.caja-enlace-perfil:hover,
+.caja-enlace-servicios:hover,
+.caja-enlace-contacto:hover {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+.barra h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    margin-right: auto;
+}
+.link {
+    margin-left: auto;
+    background-color: #0a6fe9;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 22px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(10, 111, 233, 0.28);
+    transition: background-color 0.25s, transform 0.15s;
+}
+.link:hover {
+    background-color: #0858bc;
+    transform: translateY(-1px);
+}
+.welcome-user {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
