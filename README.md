@@ -98,7 +98,7 @@ Todo con el propósito de elevar los estándares de calidad, confianza y transpa
 **En etapa de desarrollo.** Hay funcionalidades que todavía están en construcción y la estructura del proyecto puede cambiar mientras avanzamos.
 
 
-**Team Scrum **
+**Team Scrum**
 
 - Deiver Luis Payares Romero
 - Jhon Freddy Bolívar Ortega
