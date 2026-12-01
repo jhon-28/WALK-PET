@@ -1,271 +1,212 @@
-body{
-    background-color: #dbeafe;
-    text-align: center;
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+body {
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #222;
+}
+
+/* Clase clave para ocultar/mostrar elementos */
+.oculto {
+    display: none !important;
+}
+
+/* Barra superior */
 .barra {
-    background-color: #ffffff;
-    height: 80px;
-    width: 20000px;
-    max-width: 1400px;
-    margin: 16px auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 0 28px;
-    border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
-}
-.logo {
-    width: 100px;
-    height: 55px;
-    object-fit: contain;
-    border-radius: 12px;
-    flex-shrink: 0;
-}
-.button {
-    background-color: #0a6fe9;
-    border-radius: 5px;
-    padding: 10px 20px;
-    color: #000000;
-    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.caja-enlace-inicio {
-    display:block;
-    width: 280px;
-    padding: 20px;
-    background-color: #b3c9d7;
-    color:white;
-    text-decoration:none;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    transition: background-color 0.3s;
-    text-align: center;
-}
-.caja-enlace-perfil {
-    display:block;
-    width: 280px;
-    padding: 20px;
-    background-color: #b3c9d7;
-    color:white;
-    text-decoration:none;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    transition: background-color 0.3s;
-    text-align: center;
-}
-.caja-enlace-inicio,
-.caja-enlace-perfil,
-.caja-enlace-servicios,
-.caja-enlace-contacto,
-.caja-enlace-roles,
-.caja-enlace-seguridad,
-.caja-enlace-como,
-.caja-enlace-problema
- {
-    display: inline-block;
-    padding: 10px 18px;
-    background-color: transparent;
-    color: #334155;
-    text-decoration: none;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: background-color 0.25s, color 0.25s;
-}
-.caja-enlace-contacto
-.caja-enlace-como
-.caja-enlace-problema 
-.caja-enlace-roles
-.caja-enlace-seguridad
-.caja-enlace-servicios
-.caja-enlace-inicio
-.caja-enlace-perfil {
-margin-right: 30px;
-}
-
-
-.caja-enlace-inicio:hover,
-.caja-enlace-perfil:hover,
-.caja-enlace-servicios:hover,
-.caja-enlace-contacto:hover,
-.caja-enlace-roles:hover,
-.caja-enlace-seguridad:hover,
-.caja-enlace-como:hover,
-.caja-enlace-problema:hover {
-    background-color: #e0f2fe;
-    color: #0284c7;
+.barra .logo {
+    height: 45px;
 }
 
 .barra h1 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #0f172a;
-    white-space: nowrap;
-    margin-right: auto;
+    font-size: 1.25rem;
+    margin: 0;
+    color: #4c8bbe;
 }
-.link {
-    margin-left: auto;
-    background-color: #0a6fe9;
+
+.barra a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 6px 10px;
+}
+
+.barra a:hover {
+    color: #576263;
+}
+
+.barra .link {
+    background-color: #3c5e7a;
+    color: #fff;
     border: none;
-    border-radius: 999px;
-    padding: 11px 22px;
-    color: #ffffff;
-    font-size: 0.9rem;
+    border-radius: 20px;
+    padding: 9px 18px;
     font-weight: 600;
     cursor: pointer;
-    white-space: nowrap;
-    box-shadow: 0 3px 8px rgba(10, 111, 233, 0.28);
-    transition: background-color 0.25s, transform 0.15s;
-}
-.link:hover {
-    background-color: #0858bc;
-    transform: translateY(-1px);
-}
-.welcome-user {
-    display: block;
-    margin-top: 12px;
-    font-weight: 600;
-    color: #0f172a;
+    transition: background 0.2s;
 }
 
-
-
-body {
-    font-family: Arial, sans-serif;
-    color: #0f172a;
-    line-height: 1.6;
+.barra .link:hover {
+    background-color: #146e72;
 }
 
-section {
-    max-width: 1000px;
-    margin: 24px auto;
-    padding: 40px 24px;
-    background-color: #ffffff;
-    border-radius: 14px;
-}
-
-section h2 {
-    margin-top: 0;
-}
-
-.intro {
-    color: #475569;
-    margin-bottom: 28px;
-}
-
-#inicio {
-    padding: 70px 24px;
-}
-
-.btn {
-    display: inline-block;
-    background-color: #0a6fe9;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    padding: 12px 28px;
-    border-radius: 999px;
-    transition: background-color 0.25s;
-}
-.btn:hover {
-    background-color: #0858bc;
-}
-
-.comparacion {
+/* Fondo superpuesto (Modal) para los formularios */
+.modal-auth {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 34, 34, 0.55);
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    text-align: left;
-}
-.columna {
-    flex: 1 1 300px;
+    justify-content: center;
+    align-items: center;
     padding: 20px;
-    border-radius: 12px;
-}
-.columna ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-.columna li {
-    margin-bottom: 14px;
-}
-.columna li b {
-    display: block;
-}
-.columna.antes {
-    background-color: #fef2f2;
-}
-.columna.ahora {
-    background-color: #ecfdf5;
+    z-index: 1000;
 }
 
-.pasos {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    counter-reset: paso;
-}
-.pasos li {
-    flex: 1 1 170px;
-    counter-increment: paso;
-    background-color: #f0f9ff;
-    padding: 20px 16px;
-    border-radius: 12px;
-}
-.pasos li::before {
-    content: counter(paso);
-    display: block;
-    width: 36px;
-    height: 36px;
-    margin: 0 auto 10px;
-    border-radius: 50%;
-    background-color: #0a6fe9;
-    color: #ffffff;
-    font-weight: 700;
-    line-height: 36px;
-}
-.pasos li p {
-    margin: 0;
-    font-size: 0.95rem;
+.auth-contenedor {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 12px 30px rgba(54, 52, 52, 0.2);
+    max-height: 92vh;
+    overflow-y: auto;
 }
 
-.paneles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    text-align: left;
-}
-.panel {
-    flex: 1 1 300px;
-    padding: 20px;
-    background-color: #f0f9ff;
-    border-radius: 12px;
-}
-.panel ul {
-    padding-left: 20px;
+.btn-cerrar {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #7f7586;
 }
 
-/* Seguridad */
-.datos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    text-align: left;
+.dots {
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #192a37;
 }
-.datos > div {
-    flex: 1 1 220px;
-    padding: 18px;
-    background-color: #f0f9ff;
-    border-left: 4px solid #0a6fe9;
+
+.auth-contenedor h2 {
+    margin: 4px 0;
+    font-size: 1.8rem;
+}
+
+.auth-contenedor header p {
+    margin: 0 0 18px 0;
+    color: #666;
+}
+
+/* Pestañas (Iniciar sesión / Registrarme) */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.btn-tab {
+    background-color: #efefef;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-tab.activo {
+    background-color: #222;
+    color: #fff;
+}
+
+/* Formularios */
+.form-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.form-section input {
+    border: 1px solid #dcdcdc;
+    background-color: #fafafa;
     border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    outline: none;
 }
-.datos p {
-    margin: 0;
+
+.form-section input:focus {
+    border-color: #0d8bf2;
+    background-color: #fff;
+}
+
+.btn-container {
+    margin-top: 20px;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #0d8bf2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 11px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #0b76d1;
+}
+
+/* Pie de página dentro de la tarjeta */
+footer {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.footer-links a {
+    color: #0d8bf2;
+    text-decoration: none;
 }

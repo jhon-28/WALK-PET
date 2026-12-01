@@ -1,65 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WALK-PET</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+    <!-- Barra de navegación principal -->
     <div class="barra">
         <img src="logo.png" alt="WALK-PET Logo" class="logo">
         <h1>BIENVENIDO A WALK-PET</h1>
-            <a href="#inicio" class="caja-enlace-inicio">Inicio</a>
-            <a href="#roles" class="caja-enlace-roles">Roles</a>
-            <a href="#seguridad" class="caja-enlace-seguridad">Seguridad</a>
-            <a href="#como" class="caja-enlace-como">Cómo funciona</a>
-            <a href="#problema" class="caja-enlace-problema">Problema</a>
+        <a href="#inicio" class="caja-enlace-inicio">Inicio</a>
+        <a href="#perfil" class="caja-enlace-perfil">Perfil</a>
+        <a href="#servicios" class="caja-enlace-servicios">Servicios</a>
+        <a href="#contacto" class="caja-enlace-contacto">Contacto</a>
         <button class="link" type="button" onclick="mostrar('s-login')">¿Ya tienes cuenta? Inicia sesión</button>
     </div>
-    <span class="welcome-user" id="welcome-user"></span>
+
+    <!-- Contenedor oculto que se muestra al oprimir el botón -->
+    <div id="s-login" class="modal-auth oculto">
+        <div class="auth-contenedor">
+            <button type="button" class="btn-cerrar" onclick="cerrarAuth()">✕</button>
+
+            <header>
+                <div class="dots">••</div>
+                <h2>Walk-Pet</h2>
+                <p>Paseos felices, mascotas seguras</p>
+            </header>
+
+            <nav class="tabs">
+                <button type="button" id="tab-login" class="btn-tab activo" onclick="cambiarTab('login')">Iniciar
+                    sesión</button>
+                <button type="button" id="tab-registro" class="btn-tab"
+                    onclick="cambiarTab('registro')">Registrarme</button>
+            </nav>
+
+            <!-- Formulario de Inicio de Sesión -->
+            <section id="form-login" class="form-section">
+                <form onsubmit="procesarFormulario(event, 'Inicio de sesión')">
+                    <label for="login-email">Correo electrónico</label>
+                    <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
+
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" placeholder="Tu contraseña" required>
+
+                    <div class="btn-container">
+                        <button type="submit" class="btn-primary">Entrar a Walk-Pet</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Formulario de Registro -->
+            <section id="form-registro" class="form-section oculto">
+                <form onsubmit="procesarFormulario(event, 'Registro')">
+                    <label for="reg-name">Nombre completo</label>
+                    <input type="text" id="reg-name" placeholder="Tu nombre" required>
+
+                    <label for="reg-email">Correo electrónico</label>
+                    <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
+
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+
+                    <label for="reg-confirm">Confirmar contraseña</label>
+                    <input type="password" id="reg-confirm" placeholder="Repite tu contraseña" minlength="8" required>
+
+                    <div class="btn-container">
+                        <button type="submit" class="btn-primary">Crear mi cuenta</button>
+                    </div>
+                </form>
+            </section>
+
+            <footer>
+                <p>Hecho para quienes aman a sus mascotas ♥</p>
+                <nav class="footer-links">
+                    <a href="#">Walk-Pet</a> |
+                    <a href="#">El problema</a> |
+                    <a href="#">Cómo funciona</a> |
+                    <a href="#">Dueños y paseadores</a> |
+                    <a href="#">Seguridad</a>
+                    <button type="button" class="btn-tab" onclick="cerrarAuth()">Cerrar sesión</button>
+                </nav>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Enlace al archivo JavaScript externo -->
     <script src="script.js"></script>
-    <section id="inicio">
-        <h1>Tu mascota sale a pasear. Tú ves cada paso</h1>
-        <p>Walk-pet conecta a dueños con paseadores verificados de su zona. Agenda el paseo, sigue la ruta en vivo, paga con comprobante y califica al terminar </p>
-        <a class="btn" href="#como">Conoce cómo funciona</a>
-    </section>
-    <section id="problema">
-        <h2>Pasear a tu perro no debería ser un acto de fe</h2>
-        <p class="intro">Contratar un paseador por conocidos o por redes sociales deja cuatro dudas abiertas.Walk-Pet cierra cada una.</p>
-        <div class="comparacion">
-            <div class="columna antes"><h3>hoy</h3><ul>
-                <li><b>Sin Verificacíon</b>No puedes comprobar la identidad ni la experiencia del paseador.</li>
-                <li><b>Sin Seguimiento</b>No sabes dónde está tu mascota ni si el paseo se hizo.</li>
-                <li><b>Sin comprobante</b>Se paga en efectivo, sin registro, surgen disputas.</li>
-                <li><b>Sin evaluación</b>No hay calificaciones para elegir con base a la experiencia reales.</li>
-            </ul></div>
-            <div class="columna ahora"><h3>Con Walk-Pet</h3><ul>
-                <li><b>Paseadores verificados</b>Registro con dodumento, foto y validacion de antecedentes</li>
-                <li><b>GPS en tiempo real</b>Sigues la ruta en vivo mientras dura el paseo.</li>
-                <li><b>Pago con comprobante</b>Transeferencia, Nequi o Daviplata, con comprobante en la app</li>
-                <li><b>Reseñas reales</b>Al terminar, califica y ayudas a otros dueños.</li>
-            </ul></div>  
-        </div>
-    </section>
-   <section id="como">
-        <h2>Del registro al paseo, en cinco pasos</h2><p class="intro">Pocos pasos y avisos claros en cada uno.</p>
-        <ol class="pasos">
-          <li><h3>Registra a tu mascota</h3><p>Nombre, raza, edad, peso, foto y cuidados especiales, para que el paseador llegue preparado.</p></li>
-          <li><h3>Elige un paseador cercano</h3><p>Compara calificación, experiencia, tarifa y distancia, y revisa su perfil antes de decidir.</p></li>
-          <li><h3>Programa fecha y hora</h3><p>Walk-Pet revisa la agenda del paseador y te confirma la solicitud.</p></li>
-          <li><h3>Sigue el paseo en el mapa</h3><p>Ves la ubicación en tiempo real mientras dura el servicio. Fuera del paseo, no se comparte nada.</p></li>
-          <li><h3>Paga y califica</h3><p>Recibes tu comprobante y puedes dejar tu reseña cuando el paseo termina.</p></li>
-        </ol>
-    </section>
-    <section id="roles"><h2>Una app, dos formas de usarlas</h2>
-        <div class="paneles">
-            <div class="panel dueño"><h3>si eres dueño</h3><p>Para quienes no tienen tiempo de sacar a su mascota todos los días </p><ul><li>Perfil por mascota con raza, temperamento y cuidados</li><li>Historial de pagos y comprobantes</li></ul></div>
-            <div class="panel paseador"><h3>Si eres pasedor</h3><p>Para quienes quieren trabajar con clientes de confianza y reputación visible.</p><ul><li>Perfil profesional con experiencia y tarifa</li><li>solicitudes para aceptar o rechazar según tu agenda</li><li>Reseñas que contruyen tu reputación</li></ul></div>
-        </div>
-    </section>
-    <section id="seguridad"><h2>Seguridad y privacidad desde el diseño</h2><p class="intro">Compartimos lo necesario para generar confianza, y nada más.</p>
-        <div class="datos"><div><h3>Datos protegidos</h3><p>No se divulga identidad, información financiera ni dirección exacta.</p></div><div><h3>Ubicación solo durante el paseo</h3><p>La ruta del paseador se muestra únicamente mientras el servicio está activo.</p></div><div><h3>Evidencia del servicio</h3><p>Hora de inicio y fin, ruta recorrida y comprobante de pago quedan registrados.</p></div><div><h3>Primera versión para Android</h3><p>Se distribuye por APK o canal propio, sin publicar aún en tiendas oficiales.</p></div></div>
-    </section>
 </body>
+
 </html>
