@@ -3,6 +3,7 @@ body {
     text-align: center;
 }
 
+
 .barra {
     background-color: #ffffff;
     height: 80px;
@@ -284,4 +285,210 @@ section h2 {
 
 .datos p {
     margin: 0;
+}
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Clase clave para ocultar/mostrar elementos */
+.oculto {
+    display: none !important;
+}
+
+/* Barra superior */
+.barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.barra .logo {
+    height: 45px;
+}
+
+.barra h1 {
+    font-size: 1.25rem;
+    margin: 0;
+    color: #4c8bbe;
+}
+
+.barra a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 6px 10px;
+}
+
+.barra a:hover {
+    color: #576263;
+}
+
+.barra .link {
+    background-color: #3c5e7a;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.barra .link:hover {
+    background-color: #146e72;
+}
+
+/* Fondo superpuesto (Modal) para los formularios */
+.modal-auth {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(36, 34, 34, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.auth-contenedor {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 12px 30px rgba(54, 52, 52, 0.2);
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.btn-cerrar {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #7f7586;
+}
+
+.dots {
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #192a37;
+}
+
+.auth-contenedor h2 {
+    margin: 4px 0;
+    font-size: 1.8rem;
+}
+
+.auth-contenedor header p {
+    margin: 0 0 18px 0;
+    color: #666;
+}
+
+/* Pestañas (Iniciar sesión / Registrarme) */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.btn-tab {
+    background-color: #efefef;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-tab.activo {
+    background-color: #222;
+    color: #fff;
+}
+
+/* Formularios */
+.form-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.form-section input {
+    border: 1px solid #dcdcdc;
+    background-color: #fafafa;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.form-section input:focus {
+    border-color: #0d8bf2;
+    background-color: #fff;
+}
+
+.btn-container {
+    margin-top: 20px;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #0d8bf2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 11px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #0b76d1;
+}
+
+/* Pie de página dentro de la tarjeta */
+footer {
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.footer-links a {
+    color: #0d8bf2;
+    text-decoration: none;
 }
