@@ -269,3 +269,13 @@ section h2 {
 .datos p {
     margin: 0;
 }
+.body {
+    background-color: #dbeafe;
+    text-align: center;
+
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
