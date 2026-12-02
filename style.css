@@ -296,50 +296,6 @@ section h2 {
     display: none !important;
 }
 
-/* Barra superior */
-.barra {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 15px 30px;
-    background-color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.barra .logo {
-    height: 45px;
-}
-
-.barra h1 {
-    font-size: 1.25rem;
-    margin: 0;
-    color: #4c8bbe;
-}
-
-.barra a {
-    text-decoration: none;
-    color: #333;
-    font-weight: 500;
-    padding: 6px 10px;
-}
-
-.barra a:hover {
-    color: #576263;
-}
-
-.barra .link {
-    background-color: #3c5e7a;
-    color: #fff;
-    border: none;
-    border-radius: 20px;
-    padding: 9px 18px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
 .barra .link:hover {
     background-color: #146e72;
 }
