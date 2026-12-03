@@ -1,4 +1,4 @@
-// Walk-Pet: los usuarios y las solicitudes se conservan solo mientras esta página está abierta.
+// Walk-Pet: los datos se guardan en MySQL a través de la API PHP (carpeta api/).
 // Utilidad para buscar elementos HTML por su identificador.
 const $ = id => document.getElementById(id);
 // Convierte caracteres especiales en entidades HTML para mostrar texto de forma segura.
@@ -9,8 +9,16 @@ const val = id => $(id).value.trim();
 const rolTxt = r => r === 'dueno' ? 'Dueño de mascota' : 'Paseador';
 // Muestra un mensaje y aplica o quita el estilo de error.
 const aviso = (id, texto, error) => { const e = $(id); e.textContent = texto; e.classList.toggle('error', !!error); e.classList.remove('oculto'); };
-// Estado de la sesión: cuentas registradas, solicitudes enviadas y usuario actual.
-let usuarios = [], solicitudes = [], yo = null;
+// Usuario con sesión iniciada (lo devuelve el servidor).
+let yo = null;
+// Llama a la API: con datos hace POST (JSON); sin datos hace GET. Lanza Error con el mensaje del servidor.
+async function api(ruta, datos) {
+    const opciones = datos === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) };
+    const r = await fetch('api.php?accion=' + ruta, opciones);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Error del servidor.');
+    return j;
+}
 
 /* ---------- Ventana de acceso ---------- */
 // Abre la ventana indicada y muestra inicialmente el inicio de sesión.
@@ -44,39 +52,38 @@ function procesarFormulario(event, accion) {
     accion === 'Registro' ? registrar() : iniciarSesion();
 }
 
-// Comprueba los datos y crea una cuenta de dueño o paseador.
-function registrar() {
+// Comprueba los datos y crea una cuenta de dueño o paseador en la base de datos.
+async function registrar() {
     const rol = document.querySelector('input[name="rol"]:checked').value;
     const correo = val('reg-email').toLowerCase();
     if ($('reg-password').value !== $('reg-confirm').value) return aviso('msg-auth', 'Las contraseñas no coinciden. Verifica e intenta de nuevo.', true);
-    if (usuarios.some(u => u.correo === correo)) return aviso('msg-auth', 'Ya existe una cuenta con ese correo. Inicia sesión.', true);
 
-    // Guarda los datos comunes y agrega los datos específicos del rol seleccionado.
     const u = { nombre: val('reg-name'), telefono: val('reg-phone'), correo, password: $('reg-password').value, rol };
     if (rol === 'dueno') u.mascota = { nombre: val('pet-name'), tipo: val('pet-type'), edad: val('pet-age'), tamano: val('pet-size'), notas: val('pet-notes') };
     else Object.assign(u, { experiencia: val('wk-exp'), tarifa: Number(val('wk-rate')), descripcion: val('wk-desc') });
-    usuarios.push(u);
 
-    // Limpia el formulario y vuelve al acceso con el correo registrado ya escrito.
+    try { await api('registro', u); } catch (e) { return aviso('msg-auth', e.message, true); }
+
     document.querySelector('#form-registro form').reset();
-    cambiarTab('login'); // después de registrarse, a iniciar sesión
+    cambiarTab('login');
     $('login-email').value = correo;
     $('login-password').focus();
     aviso('msg-auth', 'Cuenta creada. Inicia sesión para continuar.');
 }
 
-// Busca una cuenta con esas credenciales; si existe, abre la aplicación.
-function iniciarSesion() {
-    const u = usuarios.find(x => x.correo === val('login-email').toLowerCase() && x.password === $('login-password').value);
-    if (!u) return aviso('msg-auth', 'Correo o contraseña incorrectos.', true);
-    yo = u;
+// Valida las credenciales en el servidor; si son correctas, abre la aplicación.
+async function iniciarSesion() {
+    try {
+        yo = (await api('login', { correo: val('login-email').toLowerCase(), password: $('login-password').value })).usuario;
+    } catch (e) { return aviso('msg-auth', e.message, true); }
     document.querySelector('#form-login form').reset();
     cerrarAuth();
     abrirApp();
 }
 
 // Finaliza la sesión y vuelve a la pantalla de inicio.
-function cerrarSesion() {
+async function cerrarSesion() {
+    await api('logout', {}).catch(() => {});
     yo = null;
     cerrarPerfil();
     $('app').classList.add('oculto');
@@ -103,29 +110,30 @@ function pintarCabecera() {
     $('app-avatar').textContent = yo.nombre[0].toUpperCase();
 }
 
-// El dueño ve paseadores y el paseador ve mascotas; crea una tarjeta por cada perfil disponible.
-function pintarLista() {
+// El dueño ve paseadores y el paseador ve mascotas; las trae de la base de datos.
+async function pintarLista() {
     const dueno = yo.rol === 'dueno';
     const [boton, listo] = dueno ? ['Solicitar paseo', 'Solicitud enviada'] : ['Aceptar paseo', 'Paseo aceptado'];
-    $('lista').innerHTML = usuarios.filter(x => x.rol !== yo.rol).map(x => {
-        const m = x.mascota;
-        const lineas = dueno ? ['Experiencia: ' + x.experiencia, x.descripcion] : [`${m.tipo} · ${m.edad} años · ${m.tamano}`, m.notas, 'Dueño: ' + x.nombre];
-        const hecho = solicitudes.includes(yo.correo + '>' + x.correo);
+    let items = [];
+    try { items = (await api('lista')).items; } catch (e) { $('lista').innerHTML = `<p>${esc(e.message)}</p>`; return; }
+    $('lista').innerHTML = items.map(x => {
+        const lineas = dueno ? ['Experiencia: ' + x.experiencia, x.descripcion] : [`${x.tipo} · ${x.edad} años · ${x.tamano}`, x.notas, 'Dueño: ' + x.dueno];
+        const hecho = Number(x.solicitado) === 1;
         return `<article class="tarjeta">
-            <h3>${esc(dueno ? x.nombre : m.nombre)}</h3>
+            <h3>${esc(x.nombre)}</h3>
             ${lineas.filter(Boolean).map(l => `<p>${esc(l)}</p>`).join('')}
-            ${dueno ? `<p class="dato">$${x.tarifa.toLocaleString('es-CO')} por paseo</p>` : ''}
-            <button type="button" data-id="${esc(x.correo)}" ${hecho ? 'disabled' : ''}>${hecho ? listo : boton}</button>
+            ${dueno ? `<p class="dato">$${Number(x.tarifa).toLocaleString('es-CO')} por paseo</p>` : ''}
+            <button type="button" data-id="${esc(x.id)}" ${hecho ? 'disabled' : ''}>${hecho ? listo : boton}</button>
         </article>`;
     }).join('') || `<p>Aún no hay ${dueno ? 'paseadores' : 'mascotas'} registrados.</p>`;
 }
 
-$('lista').onclick = e => {
+$('lista').onclick = async e => {
     // Ignora clics fuera de los botones de solicitud o aceptación.
     const b = e.target.closest('button[data-id]');
     if (!b) return;
-    // Registra la solicitud y redibuja la lista para actualizar el botón.
-    solicitudes.push(yo.correo + '>' + b.dataset.id);
+    // Guarda la solicitud en la base de datos y redibuja la lista.
+    try { await api('solicitar', { destinatario_id: Number(b.dataset.id) }); } catch (err) { alert(err.message); }
     pintarLista();
 };
 
@@ -142,14 +150,17 @@ function abrirPerfil() {
 // Cierra la ventana del perfil.
 function cerrarPerfil() { $('s-perfil').classList.add('oculto'); }
 
-// Guarda el nombre y teléfono editados y refresca la cabecera.
-function guardarPerfil(event) {
+// Guarda el nombre y teléfono editados en la base de datos y refresca la cabecera.
+async function guardarPerfil(event) {
     event.preventDefault();
-    yo.nombre = val('perfil-nombre');
-    yo.telefono = val('perfil-telefono');
+    try {
+        yo = (await api('perfil', { nombre: val('perfil-nombre'), telefono: val('perfil-telefono') })).usuario;
+    } catch (e) { return aviso('msg-perfil', e.message, true); }
     pintarCabecera();
     aviso('msg-perfil', 'Cambios guardados.');
 }
 
 // Ajusta los campos visibles del registro según el rol seleccionado inicialmente.
 cambiarRol();
+// Si ya hay una sesión abierta en el servidor, entra directo a la app.
+api('sesion').then(r => { yo = r.usuario; abrirApp(); }).catch(() => {});
