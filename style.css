@@ -1,77 +1,68 @@
-body {
-    background-color: #dbeafe;
-    text-align: center;
+* {
+    box-sizing: border-box;
 }
 
+body {
+    margin: 0;
+    background-color: #dbeafe;
+    color: #0f172a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    text-align: center;
+    scroll-behavior: smooth;
+}
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ---------- Barra superior: navegación y acceso ---------- */
 .barra {
+    position: sticky;
+    top: 12px;
+    z-index: 500;
     background-color: #ffffff;
-    height: 80px;
-    width: 20000px;
-    max-width: 1400px;
-    margin: 16px auto;
+    max-width: 1200px;
+    margin: 12px auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 0 28px;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 10px 24px;
     border-radius: 14px;
     box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
 }
 
 .logo {
-    width: 100px;
-    height: 55px;
+    /* Conserva las proporciones del logotipo en la barra. */
+    width: 90px;
+    height: 50px;
     object-fit: contain;
-    border-radius: 12px;
     flex-shrink: 0;
 }
 
-.button {
-    background-color: #0a6fe9;
-    border-radius: 5px;
-    padding: 10px 20px;
-    color: #000000;
-    align-items: center;
+.barra h1 {
+    margin: 0 auto 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-.caja-enlace-inicio {
-    display: block;
-    width: 280px;
-    padding: 20px;
-    background-color: #b3c9d7;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    transition: background-color 0.3s;
-    text-align: center;
+.menu {
+    /* Organiza los enlaces y permite que se ajusten en varias líneas. */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
 }
 
-.caja-enlace-perfil {
-    display: block;
-    width: 280px;
-    padding: 20px;
-    background-color: #b3c9d7;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-family: Arial, sans-serif;
-    transition: background-color 0.3s;
-    text-align: center;
-}
-
-.caja-enlace-inicio,
-.caja-enlace-perfil,
-.caja-enlace-servicios,
-.caja-enlace-contacto,
-.caja-enlace-roles,
-.caja-enlace-seguridad,
-.caja-enlace-como,
-.caja-enlace-problema {
-    display: inline-block;
-    padding: 10px 18px;
-    background-color: transparent;
+.menu a {
+    /* Estilo base de los enlaces de navegación. */
+    padding: 8px 14px;
     color: #334155;
     text-decoration: none;
     border-radius: 8px;
@@ -81,34 +72,12 @@ body {
     transition: background-color 0.25s, color 0.25s;
 }
 
-.caja-enlace-contacto .caja-enlace-como .caja-enlace-problema .caja-enlace-roles .caja-enlace-seguridad .caja-enlace-servicios .caja-enlace-inicio .caja-enlace-perfil {
-    margin-right: 30px;
-}
-
-
-
-.caja-enlace-inicio:hover,
-.caja-enlace-perfil:hover,
-.caja-enlace-servicios:hover,
-.caja-enlace-contacto:hover,
-.caja-enlace-roles:hover,
-.caja-enlace-seguridad:hover,
-.caja-enlace-como:hover,
-.caja-enlace-problema:hover {
+.menu a:hover {
     background-color: #e0f2fe;
     color: #0284c7;
 }
 
-.barra h1 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #0f172a;
-    white-space: nowrap;
-    margin-right: auto;
-}
-
 .link {
-    margin-left: auto;
     background-color: #0a6fe9;
     border: none;
     border-radius: 999px;
@@ -118,31 +87,16 @@ body {
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 3px 8px rgba(10, 111, 233, 0.28);
-    transition: background-color 0.25s, transform 0.15s;
+    transition: background-color 0.25s;
 }
 
 .link:hover {
     background-color: #0858bc;
-    transform: translateY(-1px);
 }
 
-.welcome-user {
-    display: block;
-    margin-top: 12px;
-    font-weight: 600;
-    color: #0f172a;
-}
-
-
-
-body {
-    font-family: Arial, sans-serif;
-    color: #0f172a;
-    line-height: 1.6;
-}
-
+/* ---------- Secciones informativas y contenido principal ---------- */
 section {
+    /* Contenedor común para cada sección de contenido. */
     max-width: 1000px;
     margin: 24px auto;
     padding: 40px 24px;
@@ -156,11 +110,25 @@ section h2 {
 
 .intro {
     color: #475569;
-    margin-bottom: 28px;
+    margin: 0 auto 28px;
+    max-width: 640px;
 }
 
 #inicio {
-    padding: 70px 24px;
+    padding: 80px 24px;
+}
+
+#inicio h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin: 0 auto 16px;
+    max-width: 700px;
+}
+
+#inicio p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    color: #475569;
 }
 
 .btn {
@@ -178,17 +146,26 @@ section h2 {
     background-color: #0858bc;
 }
 
-.comparacion {
+.comparacion,
+.paneles,
+.datos {
+    /* Distribuye los elementos en filas adaptables. */
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
     text-align: left;
 }
 
-.columna {
+.columna,
+.panel {
     flex: 1 1 300px;
     padding: 20px;
     border-radius: 12px;
+}
+
+.columna h3,
+.panel h3 {
+    margin-top: 0;
 }
 
 .columna ul {
@@ -214,6 +191,7 @@ section h2 {
 }
 
 .pasos {
+    /* Lista flexible con numeración automática de los pasos. */
     list-style: none;
     margin: 0;
     padding: 0;
@@ -232,6 +210,7 @@ section h2 {
 }
 
 .pasos li::before {
+    /* Muestra el número del paso dentro de un círculo. */
     content: counter(paso);
     display: block;
     width: 36px;
@@ -244,35 +223,22 @@ section h2 {
     line-height: 36px;
 }
 
+.pasos h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+}
+
 .pasos li p {
     margin: 0;
     font-size: 0.95rem;
 }
 
-.paneles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    text-align: left;
-}
-
 .panel {
-    flex: 1 1 300px;
-    padding: 20px;
     background-color: #f0f9ff;
-    border-radius: 12px;
 }
 
 .panel ul {
     padding-left: 20px;
-}
-
-/* Seguridad */
-.datos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    text-align: left;
 }
 
 .datos>div {
@@ -283,31 +249,20 @@ section h2 {
     border-radius: 8px;
 }
 
+.datos h3 {
+    margin-top: 0;
+}
+
 .datos p {
     margin: 0;
 }
-* {
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
 
-/* Clase clave para ocultar/mostrar elementos */
-.oculto {
-    display: none !important;
-}
-
-.barra .link:hover {
-    background-color: #146e72;
-}
-
-/* Fondo superpuesto (Modal) para los formularios */
+/* ---------- Modal de autenticación ---------- */
 .modal-auth {
+    /* Fondo oscurecido que centra el cuadro de autenticación. */
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(36, 34, 34, 0.55);
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -316,72 +271,101 @@ section h2 {
 }
 
 .auth-contenedor {
+    /* Panel del modal; permite desplazarse si el contenido es largo. */
     position: relative;
     background: #ffffff;
     width: 100%;
-    max-width: 430px;
+    max-width: 440px;
     border-radius: 16px;
     padding: 28px 30px;
-    box-shadow: 0 12px 30px rgba(54, 52, 52, 0.2);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
     max-height: 92vh;
     overflow-y: auto;
+    text-align: left;
 }
 
 .btn-cerrar {
     position: absolute;
-    top: 16px;
-    right: 18px;
+    top: 14px;
+    right: 16px;
     background: transparent;
     border: none;
     font-size: 1.2rem;
     cursor: pointer;
-    color: #7f7586;
-}
-
-.dots {
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: #192a37;
+    color: #64748b;
 }
 
 .auth-contenedor h2 {
-    margin: 4px 0;
-    font-size: 1.8rem;
+    margin: 0;
+    font-size: 1.7rem;
 }
 
 .auth-contenedor header p {
-    margin: 0 0 18px 0;
-    color: #666;
+    margin: 0 0 16px;
+    color: #64748b;
 }
 
-/* Pestañas (Iniciar sesión / Registrarme) */
 .tabs {
     display: flex;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .btn-tab {
-    background-color: #efefef;
+    background-color: #eef2f7;
     border: none;
     border-radius: 20px;
     padding: 8px 16px;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #444;
+    color: #334155;
     cursor: pointer;
-    transition: all 0.2s;
 }
 
 .btn-tab.activo {
-    background-color: #222;
+    background-color: #0a6fe9;
     color: #fff;
 }
 
-/* Formularios */
+.msg {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.msg.error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* ---------- Formularios: campos, opciones y botones ---------- */
+.form-section {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    background: none;
+    border-radius: 0;
+}
+
 .form-section form {
+    /* Coloca los controles del formulario en una columna. */
     display: flex;
     flex-direction: column;
+}
+
+.form-section form>div:not(.btn-container) {
+    /* Los grupos de campos (mascota, paseador) también se apilan en columna. */
+    display: flex;
+    flex-direction: column;
+}
+
+.form-section h4 {
+    margin: 18px 0 2px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
 }
 
 .form-section label {
@@ -391,29 +375,79 @@ section h2 {
     margin-bottom: 4px;
 }
 
-.form-section input {
-    border: 1px solid #dcdcdc;
-    background-color: #fafafa;
+.form-section input:not([type="radio"]),
+.form-section select,
+.form-section textarea {
+    /* Aspecto unificado para campos de texto, selectores y áreas de texto. */
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
     border-radius: 8px;
     padding: 10px 12px;
     font-size: 0.95rem;
+    font-family: inherit;
     outline: none;
 }
 
-.form-section input:focus {
-    border-color: #0d8bf2;
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+    border-color: #0a6fe9;
     background-color: #fff;
+}
+
+.form-section input[readonly] {
+    color: #64748b;
+    background: #eef2f7;
+}
+
+.roles-elegir {
+    /* Alinea las opciones de rol horizontalmente. */
+    display: flex;
+    gap: 10px;
+}
+
+.form-section .rol-op {
+    flex: 1;
+    margin: 0;
+    cursor: pointer;
+}
+
+.rol-op input {
+    position: absolute;
+    opacity: 0;
+}
+
+.rol-op span {
+    display: block;
+    text-align: center;
+    padding: 12px 8px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.rol-op input:checked+span {
+    /* Destaca la opción de rol seleccionada. */
+    border-color: #0a6fe9;
+    background: #e0f2fe;
+    color: #0858bc;
+}
+
+.rol-op input:focus-visible+span {
+    outline: 2px solid #0a6fe9;
+    outline-offset: 2px;
 }
 
 .btn-container {
     margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.btn-primary {
+.btn-primary,
+.btn-secundario {
     width: 100%;
-    background-color: #0d8bf2;
-    color: white;
-    border: none;
     border-radius: 20px;
     padding: 11px;
     font-size: 1rem;
@@ -421,30 +455,321 @@ section h2 {
     cursor: pointer;
 }
 
-.btn-primary:hover {
-    background-color: #0b76d1;
+.btn-primary {
+    background-color: #0a6fe9;
+    color: white;
+    border: none;
 }
 
-/* Pie de página dentro de la tarjeta */
-footer {
-    margin-top: 22px;
-    padding-top: 15px;
-    border-top: 1px solid #eee;
+.btn-primary:hover {
+    background-color: #0858bc;
+}
+
+.btn-secundario {
+    background: #fff;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.btn-secundario:hover {
+    background: #fef2f2;
+}
+
+.auth-contenedor footer {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
     font-size: 0.85rem;
-    color: #666;
+    color: #64748b;
     text-align: center;
 }
 
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
+.auth-contenedor footer p {
+    margin: 0;
 }
 
-.footer-links a {
-    color: #0d8bf2;
+/* ---------- Aplicación visible después de iniciar sesión ---------- */
+.chip-usuario {
+    /* Identificación interactiva del usuario conectado. */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 999px;
+    padding: 6px 16px 6px 6px;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.chip-usuario:hover {
+    background: #e0f2fe;
+}
+
+.chip-usuario small {
+    display: block;
+    color: #0369a1;
+    line-height: 1.2;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0a6fe9;
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.lista {
+    /* Distribuye las tarjetas de la aplicación en una cuadrícula. */
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    text-align: left;
+}
+
+.tarjeta {
+    /* Estructura y apariencia común de cada tarjeta. */
+    background: #f0f9ff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tarjeta h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.tarjeta p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.tarjeta .dato {
+    font-weight: 600;
+    color: #0369a1;
+}
+
+.tarjeta button {
+    margin-top: 10px;
+    background: #0a6fe9;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tarjeta button.hecho,
+.tarjeta button:disabled {
+    background: #e2e8f0;
+    color: #334155;
+    cursor: default;
+}
+
+#app {
+    padding: 24px 12px;
+}
+
+.app-card {
+    max-width: 560px;
+    max-height: none;
+    margin: 0 auto;
+}
+
+.app-header {
+    /* Separa los elementos del encabezado y permite que se ajusten. */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bloque {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.bloque h4 {
+    margin: 0 0 4px;
+}
+
+.bloque p {
+    margin: 0 0 8px;
+    color: #475569;
+    font-size: 0.9rem;
+}
+
+.bloque a.btn-tab {
+    display: inline-block;
     text-decoration: none;
+}
+
+/* ---------- Panel de administración ---------- */
+.app-card.ancho {
+    max-width: 1000px;
+}
+
+.btn-imprimir {
+    width: auto;
+    padding: 10px 24px;
+}
+
+.tabla-wrap {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.tabla th,
+.tabla td {
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla th {
+    background-color: #e0f2fe;
+    color: #0c4a6e;
+    white-space: nowrap;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.vacio {
+    color: #64748b;
+    font-style: italic;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+.btn-ok,
+.btn-no {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-ok {
+    background: #059669;
+    color: #fff;
+}
+
+.btn-no {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.btn-ok:disabled,
+.btn-no:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.solo-imprimir {
+    display: none;
+}
+
+.cab-reporte {
+    align-items: center;
+    gap: 16px;
+}
+
+.cab-reporte h2,
+.cab-reporte p {
+    margin: 0;
+}
+
+/* ---------- Impresión / PDF: solo se imprime el reporte del administrador ---------- */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    body>*:not(#app) {
+        display: none !important;
+    }
+
+    #app {
+        padding: 0;
+    }
+
+    #app .auth-contenedor {
+        max-width: none;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .no-imprimir {
+        display: none !important;
+    }
+
+    .solo-imprimir {
+        display: flex !important;
+    }
+
+    .tabla-wrap {
+        overflow: visible;
+    }
+
+    .tabla thead {
+        display: table-header-group;
+    }
+
+    .tabla tr {
+        break-inside: avoid;
+    }
+
+    .bloque {
+        break-inside: auto;
+    }
+
+    .tabla th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Simplifica la barra superior en pantallas pequeñas. */
+    .barra h1 {
+        display: none;
+    }
+
+    .barra {
+        justify-content: space-between;
+    }
+
 }
