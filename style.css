@@ -356,6 +356,12 @@ section h2 {
     flex-direction: column;
 }
 
+.form-section form>div:not(.btn-container) {
+    /* Los grupos de campos (mascota, paseador) también se apilan en columna. */
+    display: flex;
+    flex-direction: column;
+}
+
 .form-section h4 {
     margin: 18px 0 2px;
     padding-top: 12px;
@@ -564,9 +570,11 @@ section h2 {
     cursor: pointer;
 }
 
-.tarjeta button.hecho {
+.tarjeta button.hecho,
+.tarjeta button:disabled {
     background: #e2e8f0;
     color: #334155;
+    cursor: default;
 }
 
 #app {
@@ -607,6 +615,151 @@ section h2 {
 .bloque a.btn-tab {
     display: inline-block;
     text-decoration: none;
+}
+
+/* ---------- Panel de administración ---------- */
+.app-card.ancho {
+    max-width: 1000px;
+}
+
+.btn-imprimir {
+    width: auto;
+    padding: 10px 24px;
+}
+
+.tabla-wrap {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.tabla th,
+.tabla td {
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla th {
+    background-color: #e0f2fe;
+    color: #0c4a6e;
+    white-space: nowrap;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.vacio {
+    color: #64748b;
+    font-style: italic;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+.btn-ok,
+.btn-no {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-ok {
+    background: #059669;
+    color: #fff;
+}
+
+.btn-no {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.btn-ok:disabled,
+.btn-no:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.solo-imprimir {
+    display: none;
+}
+
+.cab-reporte {
+    align-items: center;
+    gap: 16px;
+}
+
+.cab-reporte h2,
+.cab-reporte p {
+    margin: 0;
+}
+
+/* ---------- Impresión / PDF: solo se imprime el reporte del administrador ---------- */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    body>*:not(#app) {
+        display: none !important;
+    }
+
+    #app {
+        padding: 0;
+    }
+
+    #app .auth-contenedor {
+        max-width: none;
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .no-imprimir {
+        display: none !important;
+    }
+
+    .solo-imprimir {
+        display: flex !important;
+    }
+
+    .tabla-wrap {
+        overflow: visible;
+    }
+
+    .tabla thead {
+        display: table-header-group;
+    }
+
+    .tabla tr {
+        break-inside: avoid;
+    }
+
+    .bloque {
+        break-inside: auto;
+    }
+
+    .tabla th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 }
 
 @media (max-width: 640px) {

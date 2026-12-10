@@ -98,24 +98,24 @@
                 </ol>
             </section>
 
-            <!-- Presenta las funciones disponibles para los dos tipos de usuario. -->
+            <!-- Presenta las funciones para dueños y explica cómo convertirse en paseador. -->
             <section id="roles">
                 <h2>Una app, dos formas de usarla</h2>
                 <div class="paneles">
                     <div class="panel">
                         <h3>Si eres dueño</h3>
-                        <p>Para quienes no tienen tiempo de sacar a su mascota todos los días.</p>
+                        <p>Para quienes no tienen tiempo de sacar a su mascota todos los días. Todos empiezan aquí.</p>
                         <ul>
                             <li>Perfil por mascota con raza, temperamento y cuidados</li>
-                            <li>Paseadores cercanos con su experiencia y tarifa</li>
+                            <li>Paseadores aprobados con su experiencia y tarifa</li>
                             <li>Historial de pagos y comprobantes</li>
                         </ul>
                     </div>
                     <div class="panel">
-                        <h3>Si eres paseador</h3>
-                        <p>Para quienes quieren trabajar con clientes de confianza y reputación visible.</p>
+                        <h3>Si quieres ser paseador</h3>
+                        <p>Regístrate como dueño y, desde tu perfil, pulsa «Quiero ser paseador».</p>
                         <ul>
-                            <li>Perfil profesional con experiencia y tarifa</li>
+                            <li>Un administrador revisa tu solicitud y activa tu cuenta de paseador</li>
                             <li>Solicitudes para aceptar o rechazar según tu agenda</li>
                             <li>Reseñas que construyen tu reputación</li>
                         </ul>
@@ -185,19 +185,10 @@
                 </form>
             </section>
 
-            <!-- Formulario de registro que recoge datos personales y los del rol seleccionado. -->
+            <!-- Formulario de registro: todas las cuentas nuevas son de dueño de mascota. -->
             <section id="form-registro" class="form-section oculto">
                 <form onsubmit="procesarFormulario(event, 'Registro')">
-                    <!-- Selector de rol que cambia los campos adicionales mostrados. -->
-                    <label>¿Cuál es tu rol?</label>
-                    <div class="roles-elegir">
-                        <label class="rol-op"><input type="radio" name="rol" value="dueno" checked
-                                onchange="cambiarRol()"><span>🐶 Dueño de mascota</span></label>
-                        <label class="rol-op"><input type="radio" name="rol" value="paseador"
-                                onchange="cambiarRol()"><span>🚶 Paseador</span></label>
-                    </div>
-
-                    <!-- Datos comunes requeridos para todos los usuarios registrados. -->
+                    <!-- Datos personales de la cuenta. -->
                     <h4>Tus datos</h4>
                     <label for="reg-name">Nombre completo</label>
                     <input type="text" id="reg-name" placeholder="Tu nombre" required>
@@ -210,8 +201,8 @@
                     <label for="reg-confirm">Confirmar contraseña</label>
                     <input type="password" id="reg-confirm" placeholder="Repite tu contraseña" minlength="8" required>
 
-                    <!-- Campos específicos que se muestran cuando el usuario elige dueño. -->
-                    <div id="campos-dueno">
+                    <!-- Datos de la mascota. -->
+                    <div>
                         <h4>Datos de tu mascota</h4>
                         <label for="pet-name">Nombre de la mascota</label>
                         <input type="text" id="pet-name" placeholder="Ej: Rocky" required>
@@ -229,23 +220,6 @@
                         <textarea id="pet-notes" rows="2" placeholder="Ej: amigable, jala la correa"></textarea>
                     </div>
 
-                    <!-- Campos específicos que se muestran cuando el usuario elige paseador. -->
-                    <div id="campos-paseador" class="oculto">
-                        <h4>Tu experiencia</h4>
-                        <label for="wk-exp">Experiencia paseando</label>
-                        <select id="wk-exp">
-                            <option>Sin experiencia</option>
-                            <option>Menos de 1 año</option>
-                            <option>1 a 3 años</option>
-                            <option>Más de 3 años</option>
-                        </select>
-                        <label for="wk-rate">Tarifa por paseo (COP)</label>
-                        <input type="number" id="wk-rate" min="0" step="500" placeholder="15000" required>
-                        <label for="wk-desc">Cuéntanos sobre ti</label>
-                        <textarea id="wk-desc" rows="2"
-                            placeholder="Ej: he cuidado perros grandes y pequeños"></textarea>
-                    </div>
-
                     <!-- Envía el formulario de registro para crear la cuenta. -->
                     <div class="btn-container">
                         <button type="submit" class="btn-primary">Crear mi cuenta</button>
@@ -260,11 +234,11 @@
         </div>
     </div>
 
-    <!-- Área principal de la aplicación que aparece después de iniciar sesión. -->
+        <!-- Área principal de la aplicación que aparece después de iniciar sesión. -->
     <div id="app" class="oculto">
-        <div class="auth-contenedor app-card">
+        <div id="app-card" class="auth-contenedor app-card">
             <!-- Identifica al usuario y permite abrir su perfil. -->
-            <header class="app-header">
+            <header class="app-header no-imprimir">
                 <div>
                     <h2>Walk-Pet</h2>
                     <p>Paseos felices, mascotas seguras</p>
@@ -275,22 +249,65 @@
                 </button>
             </header>
 
-            <!-- Bloque que muestra la ubicación actual y abre Google Maps. -->
-            <div class="bloque">
-                <h4>Tu ubicación</h4>
-                <p id="estado-mapa">Buscando tu ubicación…</p>
-                <a id="enlace-mapa" class="btn-tab oculto" href="#" target="_blank" rel="noopener">Ver en el mapa</a>
+            <!-- Vista de dueños y paseadores. -->
+            <div id="vista-usuario">
+                <!-- Bloque que muestra la ubicación actual y abre Google Maps. -->
+                <div class="bloque">
+                    <h4>Tu ubicación</h4>
+                    <p id="estado-mapa">Buscando tu ubicación…</p>
+                    <a id="enlace-mapa" class="btn-tab oculto" href="#" target="_blank" rel="noopener">Ver en el mapa</a>
+                </div>
+
+                <!-- Bloque dinámico con mascotas o paseadores según el rol del usuario. -->
+                <div class="bloque">
+                    <h4 id="titulo-lista"></h4>
+                    <p id="sub-lista"></p>
+                    <button type="button" class="btn-tab" onclick="cargarLista()">↻ Actualizar lista</button>
+                    <div id="lista" class="lista"></div>
+                </div>
             </div>
 
-            <!-- Bloque dinámico con mascotas o paseadores según el rol del usuario. -->
-            <div class="bloque">
-                <h4 id="titulo-lista"></h4>
-                <p id="sub-lista"></p>
-                <div id="lista" class="lista"></div>
+            <!-- Vista del administrador: tablas de consulta e impresión en PDF. -->
+            <div id="vista-admin" class="oculto">
+                <!-- Encabezado que solo aparece en el papel / PDF. -->
+                <div class="solo-imprimir cab-reporte">
+                    <img src="logo.png" alt="WALK-PET Logo" class="logo">
+                    <div>
+                        <h2>Walk-Pet · Reporte de administración</h2>
+                        <p id="adm-fecha"></p>
+                    </div>
+                </div>
+
+                <div class="bloque no-imprimir">
+                    <h4>Panel de administración</h4>
+                    <p>Consulta los dueños, las mascotas y quiénes quieren ser paseadores. Al aprobar una solicitud,
+                        la persona recibe una cuenta de paseador con los datos que envió.</p>
+                    <button type="button" class="btn-primary btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar
+                        en PDF</button>
+                </div>
+
+                <p id="adm-msg" class="msg oculto"></p>
+
+                <div class="bloque">
+                    <h4>Personas que quieren ser paseadores (<span id="n-aspirantes">0</span>)</h4>
+                    <div id="adm-aspirantes"></div>
+                </div>
+                <div class="bloque">
+                    <h4>Dueños de mascotas (<span id="n-duenos">0</span>)</h4>
+                    <div id="adm-duenos"></div>
+                </div>
+                <div class="bloque">
+                    <h4>Mascotas (<span id="n-mascotas">0</span>)</h4>
+                    <div id="adm-mascotas"></div>
+                </div>
+                <div class="bloque">
+                    <h4>Paseadores activos (<span id="n-paseadores">0</span>)</h4>
+                    <div id="adm-paseadores"></div>
+                </div>
             </div>
 
             <!-- Pie de la aplicación. -->
-            <footer>
+            <footer class="no-imprimir">
                 <p>Hecho para quienes aman a sus mascotas ♥</p>
             </footer>
         </div>
@@ -308,25 +325,95 @@
             <!-- Mensaje dinámico de confirmación o error al editar el perfil. -->
             <p id="msg-perfil" class="msg oculto"></p>
 
-            <!-- Formulario editable con nombre y teléfono; el correo permanece protegido. -->
             <section class="form-section">
+                <!-- Formulario editable con todos los datos del registro. -->
                 <form onsubmit="guardarPerfil(event)">
-                    <label for="perfil-nombre">Nombre</label>
+                    <h4>Tus datos</h4>
+                    <label for="perfil-nombre">Nombre completo</label>
                     <input type="text" id="perfil-nombre" required>
-                    <label for="perfil-telefono">Número de teléfono</label>
+                    <label for="perfil-telefono">Teléfono</label>
                     <input type="tel" id="perfil-telefono" required>
                     <label for="perfil-correo">Correo electrónico</label>
-                    <input type="email" id="perfil-correo" readonly>
+                    <input type="email" id="perfil-correo" required>
+                    <label for="perfil-pass">Nueva contraseña (opcional)</label>
+                    <input type="password" id="perfil-pass" placeholder="Déjala vacía para conservar la actual"
+                        minlength="8" autocomplete="new-password">
+                    <label for="perfil-pass2">Confirmar nueva contraseña</label>
+                    <input type="password" id="perfil-pass2" placeholder="Repite la nueva contraseña" minlength="8"
+                        autocomplete="new-password">
+
+                    <!-- Datos de la mascota (solo dueños). -->
+                    <div id="perfil-dueno">
+                        <h4>Datos de tu mascota</h4>
+                        <label for="perfil-pet-name">Nombre de la mascota</label>
+                        <input type="text" id="perfil-pet-name" required>
+                        <label for="perfil-pet-type">Especie y raza</label>
+                        <input type="text" id="perfil-pet-type" required>
+                        <label for="perfil-pet-age">Edad (años)</label>
+                        <input type="number" id="perfil-pet-age" min="0" max="30" required>
+                        <label for="perfil-pet-size">Tamaño</label>
+                        <select id="perfil-pet-size">
+                            <option>Pequeño</option>
+                            <option>Mediano</option>
+                            <option>Grande</option>
+                        </select>
+                        <label for="perfil-pet-notes">Temperamento y cuidados especiales</label>
+                        <textarea id="perfil-pet-notes" rows="2"></textarea>
+                    </div>
+
+                    <!-- Datos profesionales (solo paseadores). -->
+                    <div id="perfil-paseador" class="oculto">
+                        <h4>Tu experiencia como paseador</h4>
+                        <label for="perfil-exp">Experiencia paseando</label>
+                        <select id="perfil-exp">
+                            <option>Sin experiencia</option>
+                            <option>Menos de 1 año</option>
+                            <option>1 a 3 años</option>
+                            <option>Más de 3 años</option>
+                        </select>
+                        <label for="perfil-tarifa">Tarifa por paseo (COP)</label>
+                        <input type="number" id="perfil-tarifa" min="1" step="500" required>
+                        <label for="perfil-desc">Cuéntanos sobre ti</label>
+                        <textarea id="perfil-desc" rows="2"></textarea>
+                    </div>
+
                     <div class="btn-container">
                         <button type="submit" class="btn-primary">Guardar cambios</button>
-                        <button type="button" class="btn-secundario" onclick="cerrarSesion()">Cerrar sesión</button>
                     </div>
                 </form>
+
+                <!-- "Quiero ser paseador": solo para dueños. -->
+                <div id="perfil-quiero" class="bloque oculto">
+                    <h4>¿Quieres ser paseador?</h4>
+                    <p id="quiero-estado"></p>
+                    <button type="button" id="btn-quiero" class="btn-primary" onclick="mostrarFormPaseador()">Quiero ser
+                        paseador</button>
+                    <form id="form-quiero" class="oculto" onsubmit="enviarSolicitudPaseador(event)">
+                        <label for="q-exp">Experiencia paseando</label>
+                        <select id="q-exp">
+                            <option>Sin experiencia</option>
+                            <option>Menos de 1 año</option>
+                            <option>1 a 3 años</option>
+                            <option>Más de 3 años</option>
+                        </select>
+                        <label for="q-tarifa">Tarifa por paseo (COP)</label>
+                        <input type="number" id="q-tarifa" min="1" step="500" placeholder="15000" required>
+                        <label for="q-desc">Cuéntanos sobre ti</label>
+                        <textarea id="q-desc" rows="2" placeholder="Ej: he cuidado perros grandes y pequeños"></textarea>
+                        <div class="btn-container">
+                            <button type="submit" class="btn-primary">Enviar solicitud</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="btn-container">
+                    <button type="button" class="btn-secundario" onclick="cerrarSesion()">Cerrar sesión</button>
+                </div>
             </section>
         </div>
     </div>
 
-    <!-- Carga el archivo JavaScript que controla los formularios y la interactividad. -->
+<!-- Carga el archivo JavaScript que controla los formularios y la interactividad. -->
     <script src="script.js"></script>
 </body>
 
