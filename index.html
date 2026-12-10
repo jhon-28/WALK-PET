@@ -14,7 +14,7 @@
 <body>
     <!-- Contenedor de la página informativa que se muestra al entrar al sitio. -->
     <div id="landing">
-        <!-- Encabezado fijo con logo, nombre, navegación y acceso al inicio de sesión. -->
+
         <header class="barra">
             <img src="logo.png" alt="WALK-PET Logo" class="logo">
             <h1>BIENVENIDO A WALK-PET</h1>
@@ -234,7 +234,7 @@
         </div>
     </div>
 
-        <!-- Área principal de la aplicación que aparece después de iniciar sesión. -->
+    <!-- Área principal de la aplicación que aparece después de iniciar sesión. -->
     <div id="app" class="oculto">
         <div id="app-card" class="auth-contenedor app-card">
             <!-- Identifica al usuario y permite abrir su perfil. -->
@@ -255,7 +255,8 @@
                 <div class="bloque">
                     <h4>Tu ubicación</h4>
                     <p id="estado-mapa">Buscando tu ubicación…</p>
-                    <a id="enlace-mapa" class="btn-tab oculto" href="#" target="_blank" rel="noopener">Ver en el mapa</a>
+                    <a id="enlace-mapa" class="btn-tab oculto" href="#" target="_blank" rel="noopener">Ver en el
+                        mapa</a>
                 </div>
 
                 <!-- Bloque dinámico con mascotas o paseadores según el rol del usuario. -->
@@ -282,7 +283,8 @@
                     <h4>Panel de administración</h4>
                     <p>Consulta los dueños, las mascotas y quiénes quieren ser paseadores. Al aprobar una solicitud,
                         la persona recibe una cuenta de paseador con los datos que envió.</p>
-                    <button type="button" class="btn-primary btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar
+                    <button type="button" class="btn-primary btn-imprimir" onclick="window.print()">🖨️ Imprimir /
+                        Guardar
                         en PDF</button>
                 </div>
 
@@ -399,7 +401,8 @@
                         <label for="q-tarifa">Tarifa por paseo (COP)</label>
                         <input type="number" id="q-tarifa" min="1" step="500" placeholder="15000" required>
                         <label for="q-desc">Cuéntanos sobre ti</label>
-                        <textarea id="q-desc" rows="2" placeholder="Ej: he cuidado perros grandes y pequeños"></textarea>
+                        <textarea id="q-desc" rows="2"
+                            placeholder="Ej: he cuidado perros grandes y pequeños"></textarea>
                         <div class="btn-container">
                             <button type="submit" class="btn-primary">Enviar solicitud</button>
                         </div>
@@ -413,7 +416,7 @@
         </div>
     </div>
 
-<!-- Carga el archivo JavaScript que controla los formularios y la interactividad. -->
+    <!-- Carga el archivo JavaScript que controla los formularios y la interactividad. -->
     <script src="script.js"></script>
 </body>
 
